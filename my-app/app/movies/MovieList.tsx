@@ -20,8 +20,7 @@ interface MovieListProps {
 }
 
 export default function MovieListComponent({ movies, totalResults }: MovieListProps) {
-    console.log("Rendering MovieListComponent with movies:", movies);
-    console.log("Total results:", totalResults);
+
   return (
     <div>
       <h2 className="flex justify-center mb-6 text-2xl font-bold text-center">
