@@ -1,6 +1,6 @@
 "use client";
 
-import {useState} from "react";
+import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
 
 export default function SearchableList({ products }: { products: any[] }) {
@@ -10,8 +10,12 @@ export default function SearchableList({ products }: { products: any[] }) {
 
   return (
     <div>
-      <h1>Products Page</h1>
-      <p>This is the products page of the application.</p>
+      <h1 className="text-lg font-bold text-center mb-6">Products Page</h1>
+
+      <p className="text-center mb-6">
+        Below are the products available in the application.
+      </p>
+
       <div className="flex flex-wrap justify-center">
         {productsList.map((product) => (
           <ProductCard key={product.id} product={product} />
