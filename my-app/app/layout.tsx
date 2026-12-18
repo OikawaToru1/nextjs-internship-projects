@@ -24,16 +24,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-screen flex flex-col">
-        <header className="flex gap-4 p-4 border-b">
-          <Link href="/">Home</Link>
-          <Link href="/products">Treks</Link>
-        </header>
-        {children}
-        <footer className="mt-auto border-t py-4 text-center text-sm text-gray-500">
-          © 2026 My App. All rights reserved.
-        </footer>
-      </body>
+      <header>
+        <nav className=" text-black text-lg  p-4 flex  gap-4" >
+          <div className="">
+            <Link href="/" className="mr-4 hover:text-blue-500">
+              Home
+            </Link>
+          </div>
+
+          <div className="gap-4">
+            {" "}
+            <ul className="flex space-x-4">
+              <li>
+                <Link href="/products" className="hover:text-gray-400">
+                  Products
+                </Link>
+              </li>
+              <li>
+                <Link href="/movies" className="hover:text-gray-400">
+                  Movies
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+      <body className="min-h-screen flex flex-col">{children}</body>
     </html>
   );
 }
