@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  name      String
+  trek      String
+  people    Int
+  userId    String
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  favorites Favorite[]
+  notes    Note[]
+}
+
+model Note {
+  id        String      @id @default(uuid())
+  title     String
+  content   String?
+  creator   User    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  creatorId String
+  favourites Favorite[]
+  createdAt DateTime @default(now())
+}
+
+model Favorite {
+  id        String @id @default(uuid())
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  note     Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  noteId    String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, noteId])
+  @@index([noteId])
+}
+
+
+
