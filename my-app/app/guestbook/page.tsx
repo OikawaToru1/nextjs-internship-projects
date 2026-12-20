@@ -4,7 +4,7 @@ import { GuestbookForm } from "./GuestbookForm";
 
 export default function GuestbookPage() {
     return (
-      <section className="max-w-md space-y-4">
+      <section className="max-w-md mx-auto py-10 space-y-4">
         <GuestbookForm/>
         <ul>
           {messages.map((m) => (
