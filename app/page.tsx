@@ -7,7 +7,7 @@ export default async function Home() {
   
 
   return (
-    <div>
+    <div className="flex flex-col items-center pt-32 min-h-screen py-2">
      <Suspense fallback={<div>Loading...</div>}>
        <UserData/>
       </Suspense>

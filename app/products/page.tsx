@@ -5,7 +5,7 @@ import  SearchableList  from "@/app/products/SearchableList";
 export default function Products() {
   return (
     <div>
-      <h1>Products</h1>
+      
       <Suspense fallback={<p>Loading products...</p>}>
         <ProductList />
       </Suspense>

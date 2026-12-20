@@ -10,7 +10,7 @@ export function BookingForm(){
     );
 
     return(
-        <form action={formAction} className="space-y-2">
+        <form action={formAction} className="space-y-2  border p-4 rounded shadow-md">
             <input name="name" placeholder="Your name" className="w-full border p-2 rounded"/>
             {state.errors?.name && (
                 <p className="text-sm text-red-600">{state.errors.name[0]}</p>
@@ -26,7 +26,7 @@ export function BookingForm(){
                 <p className="text-sm text-red-600">{state.errors.people[0]}</p>
             )}
 
-            <button disabled={pending} className="bg-black text-white px-4 py-2 rounded disabled:opacity-50">
+            <button disabled={pending} className="bg-black text-white px-4 py-2 rounded disabled:opacity-50 w-full">
                 {pending ? "Booking…" : "Book"}
             </button>
             {state.ok && <p className="text-sm text-green-700">Booking successful. Thank you! </p>}

@@ -7,18 +7,18 @@ import {Suspense} from "react"
 import BookingList from "./BookingList";
 
 export default function BookingPage(){
-return(
-    <div className="mx-auto py-10">
-        <h1 className="text-2xl font-bold mb-4">Booking Page</h1>
-
-        <BookingForm  />
-        <Suspense fallback={<div>Loading bookings...</div>}>
-            <BookingListComponent />
-        </Suspense>
-
-       
+return (
+  <div className="mx-auto py-10">
+    <div className="max-w-md mx-auto mb-10">
+      <h1 className="text-2xl font-bold mb-4 text-center">Book a Trek</h1>
+      <BookingForm />
     </div>
-)
+
+    <Suspense fallback={<div>Loading bookings...</div>}>
+      <BookingListComponent />
+    </Suspense>
+  </div>
+);
 }
 
 
@@ -27,7 +27,7 @@ async function BookingListComponent(){
     const user = await currentUser();
 
     if(!user){
-        return <div>Error: User not found</div>
+        return <div className="text-center text-red-500">Error: User not found</div>
     }
 
     return <BookingList userId={user.id} />

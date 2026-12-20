@@ -50,7 +50,7 @@ export default function RootLayout({
               Home
             </Link>
 
-            <ul className="flex  w-50 items-center gap-6">
+            <ul className="flex  items-center gap-6">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
