@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import {Suspense} from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +23,8 @@ export const metadata: Metadata = {
 const navItems = [
   { href: "/products", label: "Products" },
   { href: "/movies", label: "Movies" },
-  {href: "/guestbook", label: "Guestbook"}
+  {href: "/guestbook", label: "Guestbook"},
+  {href: "bookings", label: "Booking"},
 ];
 
 export default function RootLayout({
@@ -38,7 +41,7 @@ export default function RootLayout({
         <header className="border-b border-neutral-200">
           <nav
             aria-label="Primary"
-            className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 text-base"
+            className=" flex w-full  items-center justify-between px-4 py-3 text-base"
           >
             <Link
               href="/"
@@ -59,6 +62,23 @@ export default function RootLayout({
                 </li>
               ))}
             </ul>
+            <ClerkProvider>
+              <header className="flex justify-end items-center p-4 gap-4 h-16">
+                <Suspense>
+                  <Show when="signed-out">
+                    
+                    <SignUpButton>
+                      <button className="bg-black hover:bg-gray-700 hover:text-amber-50 text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
+                        Sign Up
+                      </button>
+                    </SignUpButton>
+                  </Show>
+                  <Show when="signed-in">
+                    <UserButton />
+                  </Show>
+                </Suspense>
+              </header>
+            </ClerkProvider>
           </nav>
         </header>
 
