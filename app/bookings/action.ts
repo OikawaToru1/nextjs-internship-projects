@@ -53,6 +53,12 @@ export async function addBooking(_prev: FormState, formData: FormData) {
 
 
 export async function deleteBooking(bookingId : number, userId : string){
+  await auth.protect();
+  const user = await currentUser();
+
+  if(user?.id !== userId){
+    throw new Error("Unauthorized");
+  }
 
    await db.booking.deleteMany({
     where : {
