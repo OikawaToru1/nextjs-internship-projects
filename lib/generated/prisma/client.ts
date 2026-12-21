@@ -61,3 +61,8 @@ export type Note = Prisma.NoteModel
  * 
  */
 export type Favorite = Prisma.FavoriteModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel
