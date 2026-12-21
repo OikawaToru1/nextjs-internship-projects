@@ -2,8 +2,15 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export default function ProductCard({ product }: { product: any }) {
   return (
-    <div className=" w-72 h-96 bg-white rounded-lg shadow-md p-4 m-4 flex flex-col justify-around">
+    <div className=" w-72  bg-white  p-4 m-4 flex flex-col justify-around">
       <Card className="h-full ">
+        <div className="flex justify-center items-center h-48">
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="h-full object-contain"
+          />
+        </div>
         <CardHeader className="text-center">
           <h2 className="text-lg font-semibold">{product.title}</h2>
         </CardHeader>
