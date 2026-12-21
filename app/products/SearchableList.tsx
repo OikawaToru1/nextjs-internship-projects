@@ -4,7 +4,7 @@ import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
 
 export default function SearchableList({ products }: { products: any[] }) {
-  console.log(products);
+  
 
   const [productsList, setProductsList] = useState(products);
 
