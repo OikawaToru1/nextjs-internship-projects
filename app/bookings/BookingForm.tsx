@@ -30,6 +30,9 @@ export function BookingForm(){
                 {pending ? "Booking…" : "Book"}
             </button>
             {state.ok && <p className="text-sm text-green-700">Booking successful. Thank you! </p>}
+            {state.errors?.user && (
+                <p className="text-sm text-red-600">{state.errors.user[0]}</p>
+            )}
         </form>
     );
 }
