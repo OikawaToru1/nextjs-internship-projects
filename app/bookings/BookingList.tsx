@@ -1,12 +1,10 @@
 import {db} from "@/lib/db";
 import DeleteButton from "./delete-button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
+import {getBookings } from "./action";
 
 export default async function BookingList({ userId }: { userId: string }) {
-  const bookings = await db.booking.findMany({
-    where: { userId },
-    orderBy: { id: "desc" },
-  });
+  const { data: bookings } = await getBookings(userId);
 
   return (
     <ul className="mt-4 grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-4 p-4 rounded shadow-md">
