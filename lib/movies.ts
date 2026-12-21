@@ -5,7 +5,7 @@ export async function fetchBatmanMovies(){
     "use cache";
     cacheLife("hours");
   const response = await fetch(
-    `http://www.omdbapi.com/?&apikey=${process.env.OMDB_API_KEY}&s=batman&page=1`,
+    `https://www.omdbapi.com/?&apikey=${process.env.OMDB_API_KEY}&s=avengers&page=1`,
   );
 
   if (!response.ok) {

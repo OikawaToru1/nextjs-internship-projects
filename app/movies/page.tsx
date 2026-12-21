@@ -3,6 +3,7 @@ import MovieListComponent from "./MovieList";
 import {type Movie , type MovieList} from "@/types/movie";
 import { fetchBatmanMovies } from "@/lib/movies";
 import Loading from "./loading";
+import Error from "./error";
 
 
 export default async function MoviesPage() {

@@ -23,9 +23,7 @@ export default function MovieListComponent({ movies, totalResults }: MovieListPr
 
   return (
     <div>
-      <h2 className="flex justify-center mb-6 text-2xl font-bold text-center">
-        List of movies : <p className="text-lg">Total Results: {totalResults}</p>
-      </h2>
+     
 
       {totalResults == 0 ? (
         <p>No movies found.</p>
