@@ -9,7 +9,7 @@ import {ensureUserInDb} from "@/lib/ensureUserInDb";
 
 export default function BookingPage(){
 return (
-  <div className="mx-auto py-10">
+  <div className="mx-auto py-10  h-screen">
     <div className="max-w-md mx-auto mb-10">
       <h1 className="text-2xl font-bold mb-4 text-center">Book a Trek</h1>
       <BookingForm />
