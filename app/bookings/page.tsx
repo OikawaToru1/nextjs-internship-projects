@@ -5,6 +5,7 @@ import DeleteButton from "./delete-button"
 import {auth, currentUser} from "@clerk/nextjs/server"
 import {Suspense} from "react"
 import BookingList from "./BookingList";
+import {ensureUserInDb} from "@/lib/ensureUserInDb";
 
 export default function BookingPage(){
 return (
@@ -14,7 +15,7 @@ return (
       <BookingForm />
     </div>
 
-    <Suspense fallback={<div>Loading bookings...</div>}>
+    <Suspense fallback={<div className="text-center ">Loading bookings...</div>}>
       <BookingListComponent />
     </Suspense>
   </div>
@@ -23,8 +24,12 @@ return (
 
 
 async function BookingListComponent(){
-    await auth.protect();
-    const user = await currentUser();
+    const response = await ensureUserInDb();
+    if(!response.success){
+        return <div className="text-center text-red-500">Error: {response.message}, Please Login to continue</div>
+    }
+    
+    const user = response.data?.user
 
     if(!user){
         return <div className="text-center text-red-500">Error: User not found</div>

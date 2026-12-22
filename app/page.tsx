@@ -1,6 +1,7 @@
 import {auth , currentUser} from "@clerk/nextjs/server";
 import {Suspense} from "react";
 import {db} from "@/lib/db"
+import {ensureUserInDb} from "@/lib/ensureUserInDb";
 
 
 export default async function Home() {
@@ -18,32 +19,13 @@ export default async function Home() {
 
 
 async function UserData() {
-  await auth.protect();
-  const user = await currentUser();
-  if (!user) {
-    return <div>Error my fren</div>;
+  const response = await ensureUserInDb();
+
+  if(!response.success) {
+    return <div>{response.message} Please Log in to use services</div>
   }
 
-  try{
-    const userData = await db.user.findUnique({
-      where: {
-        email: user.emailAddresses[0].emailAddress
-      }
-    });
-    
-   
-    if(!userData){
-      await db.user.create({
-        data: {
-          email: user.emailAddresses[0].emailAddress,
-          name: user.firstName + " " + user.lastName,
-        }
-      });
-    }
-  }
-  catch(err){
-    console.log(err);
-  }
- 
-  return <div>Hey dude, {user.firstName} {user.lastName}!</div>;
+  const userName = response.data?.user.name?.split(" ")[0] || "User";
+
+  return(<div>Hey dude!  {userName} </div>)
 }
