@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import {Card, CardContent, CardHeader } from "@/components/ui/card";
+import { notFound } from "next/navigation";
 
 export default function ProductDetails({
   params,
@@ -18,12 +18,15 @@ export default function ProductDetails({
 
 async function ProductInfo({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+
+  if (Number(id) > 10) notFound();
+
   const product = await fetch(`https://dummyjson.com/products/${id}`).then((res) => res.json());
 
   const heroImage = product.images[0] ?? product.thumbnail;
   const {height, width, depth } = product.dimensions ?? { height: 0, width: 0, depth: 0 };
 
-  return (
+   return (
     <article className="mx-auto max-w-5xl space-y-8 p-6">
       <div className="grid gap-8 md:grid-cols-2">
         <div className="space-y-3">
