@@ -24,7 +24,7 @@ const navItems = [
   { href: "/products", label: "Products" },
   { href: "/movies", label: "Movies" },
   {href: "/guestbook", label: "Guestbook"},
-  {href: "bookings", label: "Booking"},
+  {href: "/bookings", label: "Booking"},
 ];
 
 export default function RootLayout({
