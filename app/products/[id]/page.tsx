@@ -33,7 +33,7 @@ async function ProductInfo({ params }: { params: Promise<{ id: string }> }) {
           {heroImage && (
             <img
               src={heroImage}
-              alt={product.name}
+              alt={product.title}
               className="aspect-square w-full rounded-xl border object-cover"
             />
           )}
@@ -57,7 +57,7 @@ async function ProductInfo({ params }: { params: Promise<{ id: string }> }) {
             {product.discountPercentage > 0 && (
               <>
                 <span className="text-sm text-neutral-400 line-through">
-                  ${product.price.toFixed(2)}
+                  ${product.price}
                 </span>
                 <span className="rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
                   -{product.discountPercentage}%
