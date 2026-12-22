@@ -26,10 +26,10 @@ export function BookingForm(){
                 <p className="text-sm text-red-600">{state.errors.people[0]}</p>
             )}
 
-            <button disabled={pending} className="bg-black text-white px-4 py-2 rounded disabled:opacity-50 w-full">
+            <button disabled={pending} className="bg-black text-white px-4 py-2 rounded disabled:opacity-50 w-full hover:bg-gray-800 transition-colors duration-300 cursor-pointer">
                 {pending ? "Booking…" : "Book"}
             </button>
-            {state.ok && <p className="text-sm text-green-700">Booking successful. Thank you! </p>}
+            {state.ok && <p className="text-sm text-center m-2 text-green-700">Booking successful. Thank you! </p>}
             {state.errors?.user && (
                 <p className="text-sm text-red-600">{state.errors.user[0]}</p>
             )}

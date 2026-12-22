@@ -7,8 +7,11 @@ import {ensureUserInDb} from "@/lib/ensureUserInDb";
 export default async function GuestbookPage() {
 
     return (
-      <section className="max-w-md mx-auto py-10 space-y-4">
-        <GuestbookForm />
+      <section className=" mx-auto py-10 h-screen">
+        <div className="max-w-md mx-auto mb-10">
+          <h1 className="text-2xl font-bold mb-4 text-center">Guestbook</h1>
+          <GuestbookForm />
+        </div>
         <Suspense fallback={<div className="text-center">Loading messages...</div>}>
           <MessageList/>
         </Suspense>
@@ -28,9 +31,12 @@ export async function MessageList(){
 
 
   return (
-    <ul className="space-y-4" >
+    <ul className="mt-4 grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-4 p-4 rounded ">
       {messages.map((m) => (
-        <Card key={m.id} className="mb-4">
+        <Card
+          key={m.id}
+          className="mb-4 hover:shadow-lg transition-shadow duration-300 hover:cursor-pointer"
+        >
           <CardHeader>
             <CardTitle>{m.name}</CardTitle>
           </CardHeader>

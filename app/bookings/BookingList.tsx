@@ -7,9 +7,9 @@ export default async function BookingList({ userId }: { userId: string }) {
   const { data: bookings } = await getBookings(userId);
 
   return (
-    <ul className="mt-4 grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-4 p-4 rounded shadow-md">
+    <ul className="mt-4 grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-4 p-4 rounded ">
       {bookings.map((booking) => (
-       <Card key={booking.id} className="mb-4">
+       <Card key={booking.id} className="mb-4 hover:shadow-lg transition-shadow duration-300 hover:cursor-pointer">
          <CardHeader>
            <CardTitle className="mx-auto font-bold uppercase">{booking.name}</CardTitle>
          </CardHeader>

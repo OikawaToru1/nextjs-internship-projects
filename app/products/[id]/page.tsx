@@ -125,7 +125,7 @@ async function ProductInfo({ params }: { params: Promise<{ id: string }> }) {
           <ul className="grid gap-4 md:grid-cols-3">
             {product.reviews.map((review : any) => (
               <li
-                key={`${review.reviewerEmail}-${review.date}`}
+                key={`${review.reviewerEmail}-${review.date}-${review.rating}`}
                 className="rounded-xl border p-4 space-y-2"
               >
                 <div className="flex items-center justify-between text-sm font-medium">
