@@ -6,7 +6,7 @@ export default function Products() {
   return (
     <div>
       
-      <Suspense fallback={<p>Loading products...</p>}>
+      <Suspense fallback={<p className="text-center m-8">Loading products...</p>}>
         <ProductList />
       </Suspense>
     </div>
