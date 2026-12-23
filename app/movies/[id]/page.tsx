@@ -33,7 +33,7 @@ async function MovieDetail({
            <div className="grid gap-10 md:grid-cols-[340px_minmax(0,1fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
              {/* Poster */}
              <div className="w-full md:sticky md:top-10 md:self-start">
-               <div className="aspect-[2/3] w-full overflow-hidden rounded-xl bg-gray-100">
+               <div className="aspect-2/3 w-full overflow-hidden rounded-xl bg-gray-100">
                  {movie.Poster && movie.Poster !== "N/A" ? (
                    <img
                      src={movie.Poster}

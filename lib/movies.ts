@@ -12,7 +12,7 @@ export async function fetchBatmanMovies(){
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   const res = await response.json();
-  console.log("Fetched data from OMDB API:", res); // Log the fetched data for debugging
+  
   const data: MovieList = {
     movies: res.Search || [],
     totalResults: res.totalResults || "0",
