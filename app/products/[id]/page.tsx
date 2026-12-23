@@ -7,7 +7,7 @@ export default function ProductDetails({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div>
+    <div className="w-screen p-10 h-screen">
      
       <Suspense fallback={<p>Loading...</p>}>
         <ProductInfo params={params} />

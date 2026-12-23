@@ -2,7 +2,7 @@
 
 export default function Loading() {
   return (
-    <div className="flex justify-center items-center h-screen">
+    <div className="flex justify-center items-center h-screen p-10">
       <div className="text-center flex">
         <div className="text-lg font-semibold">
           <span className="text-blue-600">Loading Movies</span>

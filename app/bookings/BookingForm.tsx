@@ -10,7 +10,7 @@ export function BookingForm(){
     );
 
     return(
-        <form action={formAction} className="space-y-2  border p-4 rounded shadow-md">
+        <form action={formAction} className="space-y-2  border p-4 rounded shadow-md bg-white">
             <input name="name" placeholder="Your name" className="w-full border p-2 rounded"/>
             {state.errors?.name && (
                 <p className="text-sm text-red-600">{state.errors.name[0]}</p>

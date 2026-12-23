@@ -10,7 +10,7 @@ export default function SearchableList({ products }: { products: any[] }) {
   const [productsList, setProductsList] = useState(products);
 
   return (
-    <div>
+    <div className="w-full p-4">
       <h1 className="text-lg font-bold text-center m-6">Products Page</h1>
 
       <div className="flex flex-wrap justify-center">

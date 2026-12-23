@@ -7,9 +7,13 @@ export default function MoviePage({
 }: {
     params : Promise<{id : string}>
 }){
-    return(<Suspense fallback={<div>Loading...</div>}>
-        <MovieDetail params={params} />
-    </Suspense>)
+    return (
+      <div className="w-screen p-10 h-screen">
+        <Suspense fallback={<div>Loading...</div>}>
+          <MovieDetail params={params} />
+        </Suspense>
+      </div>
+    );
 
 }
 

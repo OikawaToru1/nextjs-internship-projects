@@ -7,7 +7,7 @@ import {ensureUserInDb} from "@/lib/ensureUserInDb";
 export default async function GuestbookPage() {
 
     return (
-      <section className=" mx-auto py-10 h-screen">
+      <section className=" w-screen  p-10 h-screen">
         <div className="max-w-md mx-auto mb-10">
           <h1 className="text-2xl font-bold mb-4 text-center">Guestbook</h1>
           <GuestbookForm />

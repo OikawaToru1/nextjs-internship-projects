@@ -4,6 +4,8 @@ import Link from "next/link";
 import "./globals.css";
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import {Suspense} from "react";
+import Image from "next/image";
+import cloud from "@/public/ Cloud.png";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,17 +39,23 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-neutral-900 font-sans">
-        <header className="border-b border-neutral-200">
+      <body className="min-h-screen flex flex-col items-center bg-purple-50 text-neutral-900 font-sans">
+        <header className="border rounded-lg shadow  flex  lg:w-250 h-20 border-neutral-200 mt-6 bg-white">
           <nav
             aria-label="Primary"
             className=" flex w-full  items-center justify-between px-4 py-3 text-base"
           >
             <Link
               href="/"
-              className="font-semibold tracking-tight hover:text-blue-600 transition-colors"
-            >
-              Home
+              className="font-semibold flex items-center justify-center  text-xl tracking-wider text-sky-600 hover:text-blue-600 transition-colors relative">
+              <Image
+                src={cloud}
+                alt="SkyBase Logo"
+                width={80}
+                height={100}
+                className=" "
+              />
+              <p className=""> SkyBase </p>
             </Link>
 
             <ul className="flex  items-center gap-6">
@@ -55,7 +63,7 @@ export default function RootLayout({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-neutral-700 hover:text-neutral-950 transition-colors"
+                    className="  tracking-wide  text-black hover:text-neutral-950 cursor-pointer transition-colors duration-150 "
                   >
                     {item.label}
                   </Link>
@@ -66,12 +74,16 @@ export default function RootLayout({
               <header className="flex justify-end items-center p-4 gap-4 h-16">
                 <Suspense>
                   <Show when="signed-out">
-                    <SignInButton/>
-                    <SignUpButton>
+                    <SignInButton >
+                      <button className="bg-purple-400 hover:bg-purple-600 hover:text-amber-50 text-gray-800 rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer transition-all duration-300 ease-in-out">
+                        Sign In
+                      </button>
+                    </SignInButton>
+                    {/* <SignUpButton>
                       <button className="bg-black hover:bg-gray-700 hover:text-amber-50 text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
                         Sign Up
                       </button>
-                    </SignUpButton>
+                    </SignUpButton> */}
                   </Show>
                   <Show when="signed-in">
                     <UserButton />

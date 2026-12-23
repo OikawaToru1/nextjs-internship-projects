@@ -10,7 +10,7 @@ export function GuestbookForm() {
   );
 
   return (
-    <form action={formAction} className="space-y-2 border p-4 rounded-lg">
+    <form action={formAction} className="space-y-2 border p-4 rounded-lg bg-white shadow-md">
       <input
         name="name"
         placeholder="Your name"
