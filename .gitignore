@@ -43,3 +43,7 @@ next-env.d.ts
 
 # prisma
 /lib/generated/prisma
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
