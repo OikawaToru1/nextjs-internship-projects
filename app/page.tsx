@@ -3,7 +3,7 @@ import {ensureUserInDb} from "@/lib/ensureUserInDb";
 import ErrorImage from "@/public/404 error lost in space-rafiki.svg"
 import Image from "next/image";
 import {MoveDown} from "lucide-react";
-import man from "@/public/Cozy Pixel Morning Mood.jpeg"
+import man from "@/public/cozy_pixel_morning_mood_transparent.png"
 
 export default async function Home() {
   
